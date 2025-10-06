@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PointExchange | Member-to-Member Point Trading</title>
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --danger: #ef476f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2a75e6;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(58, 134, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .search-bar button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(58, 134, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Listings Section */
+        .listings {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .filter-options {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .filter-select {
+            padding: 8px 15px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+        
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .listing-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            background: white;
+        }
+        
+        .listing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .listing-image {
+            height: 200px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .listing-details {
+            padding: 20px;
+        }
+        
+        .listing-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .listing-location {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .listing-points {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .points {
+            background: rgba(6, 214, 160, 0.1);
+            color: var(--success);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .user-rating {
+            display: flex;
+            align-items: center;
+            color: var(--warning);
+            font-size: 0.9rem;
+        }
+        
+        /* Messaging Section */
+        .messaging {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .messaging-container {
+            display: flex;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .conversations-sidebar {
+            width: 300px;
+            border-right: 1px solid #e9ecef;
+        }
+        
+        .conversations-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            font-weight: 600;
+        }
+        
+        .conversation-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .conversation-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .conversation-item:hover, .conversation-item.active {
+            background: #f8f9fa;
+        }
+        
+        .conversation-user {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+        
+        .conversation-preview {
+            color: var(--gray);
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            max-width: 70%;
+        }
+        
+        .message.received {
+            align-self: flex-start;
+        }
+        
+        .message.sent {
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .message-content {
+            padding: 12px 15px;
+            border-radius: 18px;
+            background: #f1f3f5;
+        }
+        
+        .message.sent .message-content {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .message-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .message.sent .message-time {
+            text-align: right;
+        }
+        
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            outline: none;
+        }
+        
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Points System Section */
+        .points-system {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .points-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .points-visual {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+        
+        .points-balance {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .points-details {
+            flex: 1;
+        }
+        
+        .points-details h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .points-history {
+            margin-top: 30px;
+        }
+        
+        .points-history h4 {
+            margin-bottom: 15px;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .points-container {
+                flex-direction: column;
+            }
+            
+            .messaging-container {
+                flex-direction: column;
+            }
+            
+            .conversations-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Point<span>Exchange</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <a href="#" class="btn btn-outline" id="loginBtn">Log In</a>
+                    <a href="#" class="btn btn-primary" id="signupBtn">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Exchange Points, Share Experiences</h1>
+            <p>Join our community to trade points for unique experiences, accommodations, and services worldwide.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for experiences, locations, or services...">
+                <button>Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How PointExchange Works</h2>
+                <p>Our platform makes it easy to exchange points for amazing experiences</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">1</div>
+                    <h3>Create Your Profile</h3>
+                    <p>Set up your account, add your interests, and build your reputation with our rating system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">2</div>
+                    <h3>Earn & Exchange Points</h3>
+                    <p>Offer your own experiences or services to earn points, then use them to access others' offerings.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">3</div>
+                    <h3>Connect & Communicate</h3>
+                    <p>Use our secure messaging system to coordinate exchanges and build community connections.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listings Section -->
+    <section class="listings">
+        <div class="container">
+            <div class="listings-header">
+                <h2>Featured Listings</h2>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option>All Categories</option>
+                        <option>Accommodation</option>
+                        <option>Experiences</option>
+                        <option>Services</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Any Location</option>
+                        <option>North America</option>
+                        <option>Europe</option>
+                        <option>Asia</option>
+                    </select>
+                </div>
+            </div>
+            <div class="listings-grid">
+                <!-- Listing 1 -->
+                <div class="listing-card">
+                    <div class="listing-image">Mountain Cabin Image</div>
+                    <div class="listing-details">
+                        <h3 class="listing-title">Cozy Mountain Cabin Retreat</h3>
+                        <div class="listing-location">📍 Aspen, Colorado</div>
+                        <div class="listing-points">
+                            <div class="points">850 Points/Night</div>
+                            <div class="user-rating">★ 4.8</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Listing 2 -->
+                <div class="listing-card">
+                    <div class="listing-image">Cooking Class Image</div>
+                    <div class="listing-details">
+                        <h3 class="listing-title">Authentic Italian Cooking Class</h3>
+                        <div class="listing-location">📍 Florence, Italy</div>
+                        <div class="listing-points">
+                            <div class="points">200 Points/Session</div>
+                            <div class="user-rating">★ 4.9</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Listing 3 -->
+                <div class="listing-card">
+                    <div class="listing-image">Beach House Image</div>
+                    <div class="listing-details">
+                        <h3 class="listing-title">Beachfront Villa with Ocean View</h3>
+                        <div class="listing-location">📍 Bali, Indonesia</div>
+                        <div class="listing-points">
+                            <div class="points">1200 Points/Night</div>
+                            <div class="user-rating">★ 4.7</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Listing 4 -->
+                <div class="listing-card">
+                    <div class="listing-image">Photography Service Image</div>
+                    <div class="listing-details">
+                        <h3 class="listing-title">Professional Photography Session</h3>
+                        <div class="listing-location">📍 New York, USA</div>
+                        <div class="listing-points">
+                            <div class="points">350 Points/Session</div>
+                            <div class="user-rating">★ 5.0</div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Messaging Section -->
+    <section class="messaging">
+        <div class="container">
+            <div class="section-title">
+                <h2>Connect with Members</h2>
+                <p>Our secure messaging system helps you coordinate exchanges safely</p>
+            </div>
+            <div class="messaging-container">
+                <div class="conversations-sidebar">
+                    <div class="conversations-header">Messages</div>
+                    <div class="conversation-list">
+                        <div class="conversation-item active">
+                            <div class="conversation-user">
+                                <div class="user-avatar">JS</div>
+                                <div>John Smith</div>
+                            </div>
+                            <div class="conversation-preview">Looking forward to the exchange!</div>
+                        </div>
+                        <div class="conversation-item">
+                            <div class="conversation-user">
+                                <div class="user-avatar">MJ</div>
+                                <div>Maria Johnson</div>
+                            </div>
+                            <div class="conversation-preview">Thanks for your interest in my cooking class!</div>
+                        </div>
+                        <div class="conversation-item">
+                            <div class="conversation-user">
+                                <div class="user-avatar">AR</div>
+                                <div>Alex Rodriguez</div>
+                            </div>
+                            <div class="conversation-preview">I can offer those dates for the photography session.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-area">
+                    <div class="chat-header">
+                        <div class="user-avatar">JS</div>
+                        <div>John Smith</div>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <div class="message-content">Hi there! I'm interested in your mountain cabin for next month.</div>
+                            <div class="message-time">10:15 AM</div>
+                        </div>
+                        <div class="message sent">
+                            <div class="message-content">Great! Which dates were you thinking?</div>
+                            <div class="message-time">10:17 AM</div>
+                        </div>
+                        <div class="message received">
+                            <div class="message-content">I was hoping for June 15-20. Would that work?</div>
+                            <div class="message-time">10:20 AM</div>
+                        </div>
+                        <div class="message sent">
+                            <div class="message-content">Yes, those dates are available! The total would be 4250 points for 5 nights.</div>
+                            <div class="message-time">10:22 AM</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type your message...">
+                        <button>➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Points System Section -->
+    <section class="points-system">
+        <div class="container">
+            <div class="section-title">
+                <h2>Your Points Balance</h2>
+                <p>Track your points and exchange history</p>
+            </div>
+            <div class="points-container">
+                <div class="points-visual">
+                    <div class="points-balance">1,250</div>
+                    <div>Available Points</div>
+                </div>
+                <div class="points-details">
+                    <h3>How to Earn More Points</h3>
+                    <p>Offer your own experiences, accommodations, or services to earn points from other members. The more valuable your offering, the more points you can earn!</p>
+                    
+                    <div class="points-history">
+                        <h4>Recent Point Activity</h4>
+                        <div class="history-item">
+                            <div>Photography Session</div>
+                            <div>+350 points</div>
+                        </div>
+                        <div class="history-item">
+                            <div>Cooking Class</div>
+                            <div>-200 points</div>
+                        </div>
+                        <div class="history-item">
+                            <div>Welcome Bonus</div>
+                            <div>+500 points</div>
+                        </div>
+                        <div class="history-item">
+                            <div>Beach Villa Booking</div>
+                            <div>-1200 points</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>PointExchange</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Trust & Safety</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Community</h3>
+                    <ul>
+                        <li><a href="#">Member Stories</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Forum</a></li>
+                        <li><a href="#">Refer a Friend</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                        <li><a href="#">Dispute Resolution</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 PointExchange. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Log In to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Create Your Account</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupLocation">Location</label>
+                    <input type="text" id="signupLocation">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">Already have an account? <a href="#" id="switchToLogin">Log in</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        
+        // Open modals
+        loginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'flex';
+        });
+        
+        signupBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'flex';
+        });
+        
+        // Close modals
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'none';
+            });
+        });
+        
+        // Switch between modals
+        switchToSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+        });
+        
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === signupModal) {
+                signupModal.style.display = 'none';
+            }
+        });
+        
+        // Form submissions
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Login functionality would be implemented here!');
+            loginModal.style.display = 'none';
+        });
+        
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Account creation would be implemented here!');
+            signupModal.style.display = 'none';
+        });
+        
+        // Chat functionality
+        const chatInput = document.querySelector('.chat-input input');
+        const chatSendBtn = document.querySelector('.chat-input button');
+        const chatMessages = document.querySelector('.chat-messages');
+        
+        chatSendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message sent';
+                messageElement.innerHTML = `
+                    <div class="message-content">${message}</div>
+                    <div class="message-time">Just now</div>
+                `;
+                chatMessages.appendChild(messageElement);
+                chatInput.value = '';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Simulate a reply after a short delay
+                setTimeout(() => {
+                    const replyElement = document.createElement('div');
+                    replyElement.className = 'message received';
+                    replyElement.innerHTML = `
+                        <div class="message-content">Thanks for confirming! I'll send you the details shortly.</div>
+                        <div class="message-time">Just now</div>
+                    `;
+                    chatMessages.appendChild(replyElement);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1500);
+            }
+        }
+        
+        // Conversation switching
+        const conversationItems = document.querySelectorAll('.conversation-item');
+        conversationItems.forEach(item => {
+            item.addEventListener('click', () => {
+                conversationItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // In a real app, this would load the conversation
+                const userName = item.querySelector('.conversation-user div:last-child').textContent;
+                document.querySelector('.chat-header div:last-child').textContent = userName;
+                
+                // Clear current messages and show loading
+                chatMessages.innerHTML = '<div class="message received"><div class="message-content">Loading conversation...</div></div>';
+                
+                // Simulate loading a new conversation
+                setTimeout(() => {
+                    chatMessages.innerHTML = `
+                        <div class="message received">
+                            <div class="message-content">Hello! How can I help you today?</div>
+                            <div class="message-time">Just now</div>
+                        </div>
+                    `;
+                }, 500);
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.querySelector('.search-bar input');
+        const searchButton = document.querySelector('.search-bar button');
+        
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (query) {
+                alert(`Searching for: ${query}`);
+                // In a real app, this would filter listings based on the search query
+            }
+        }
+        
+        // Filter functionality
+        const filterSelects = document.querySelectorAll('.filter-select');
+        filterSelects.forEach(select => {
+            select.addEventListener('change', () => {
+                alert('Filters applied! In a real app, this would update the listings.');
+            });
+        });
+        
+        // Listing button functionality
+        const listingButtons = document.querySelectorAll('.listing-card .btn');
+        listingButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const listingTitle = button.closest('.listing-card').querySelector('.listing-title').textContent;
+                alert(`Viewing details for: ${listingTitle}`);
+            });
+        });
+        
+        // Initialize with chat scrolled to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    </script>
+</body>
+</html>
